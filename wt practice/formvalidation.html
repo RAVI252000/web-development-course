@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+function validateForm() {
+    let name = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+    let cpassword = document.getElementById("cpassword").value;
+    let mail = document.getElementById("email").value;
+
+    let atposition = mail.indexOf("@");
+    let dotposition = mail.lastIndexOf(".");
+
+    if (name === "") {
+        alert("Name can't be empty");
+        return false;
+    }
+    else if (pass.length < 6) {
+        alert("Password length must be at least 6");
+        return false;
+    }
+    else if (pass !== cpassword) {
+        alert("Password and confirm password must be same");
+        return false;
+    }
+    else if (atposition < 1 || dotposition < atposition + 2) {
+        alert("Please enter a valid email id");
+        return false;
+    }
+
+    return true; // allow form submission
+}
+</script>
+
+</head>
+<body>
+    <form action="sucess.html" onsubmit="return validateForm()">
+        <label for="username">username</label>
+        <input type="text" name="username" id="username">
+        <label for="email">email</label>
+        <input type="email" name="email" id="email">
+        <label for="password">password</label>
+        <input type="password" name="password" id="password">
+        <label for="cpassword">confirm password</label>
+        <input type="password" name="cpassword" id="cpassword">
+        <input type="submit" value="submit">
+    </form>
+</body>
+</html>
